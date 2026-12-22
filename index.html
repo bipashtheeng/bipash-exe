@@ -57,8 +57,8 @@ body {
 h2 {
   margin-top: 22px;
   font-family: 'Press Start 2P', monospace;
-  font-size: 15px;
-  line-height: 2;
+  font-size: 13px;
+  line-height: 2.2;
   color: #b4ddff;
   text-shadow: 0 0 8px #329cff,
                0 0 20px #168bff,
@@ -71,14 +71,14 @@ p {
 }
 
 button {
-  padding: 7px 17px;
+  padding: 6px 15px;
   border: 1px solid #80caff;
   border-radius: 30px;
   background: #123b5b;
   color: white;
   cursor: pointer;
-  margin-top: 15px;
-  font-size: 11px;
+  margin-top: 12px;
+  font-size: 10px;
   box-shadow: 0 0 12px #329cff66;
 }
 
@@ -114,8 +114,6 @@ button {
     <source src="d174bfbe503a693f687a900550800a1e.mp4" type="video/mp4">
   </audio>
 
-  <div id="music"></div>
-
 </div>
 
 <div class="watermark">
@@ -124,65 +122,51 @@ button {
 
 <script>
 
-// AUTOMATIC GREETING
-
+// AUTOMATIC TIME GREETING
 const hour = new Date().getHours();
 
 let greeting;
 
 if (hour >= 5 && hour < 12) {
   greeting = "Welcome good morning to";
-}
-else if (hour >= 12 && hour < 17) {
+} else if (hour >= 12 && hour < 17) {
   greeting = "Welcome good afternoon to";
-}
-else {
+} else {
   greeting = "Welcome good evening to";
 }
 
 document.getElementById("greeting").innerHTML =
   greeting + "<br>Bipash.exe";
 
+// YUNG KAI - BLUE AUTOPLAY ATTEMPT
+const youtube = document.createElement("iframe");
 
-// AUTOMATIC YUNG KAI MUSIC ATTEMPT
+youtube.width = "0";
+youtube.height = "0";
+youtube.src =
+"https://www.youtube-nocookie.com/embed/IpFX2vq8HKw?autoplay=1&playsinline=1";
+youtube.allow = "autoplay; encrypted-media";
 
-const music = document.getElementById("music");
+document.body.appendChild(youtube);
 
-music.innerHTML = `
-<iframe
-  width="0"
-  height="0"
-  src="https://www.youtube-nocookie.com/embed/IpFX2vq8HKw?autoplay=1&playsinline=1"
-  allow="autoplay; encrypted-media">
-</iframe>
-`;
-
-
-// PLAY BUTTON - UPLOADED MP4 SOUND
-
+// MP4 PLAY / PAUSE
 const audio = document.getElementById("myAudio");
 const btn = document.getElementById("playBtn");
 const status = document.getElementById("status");
 
 async function playMusic() {
-
   if (audio.paused) {
-
     try {
       await audio.play();
       btn.innerHTML = "Ⅱ PAUSE";
       status.innerHTML = "Now Playing 💙";
+    } catch (error) {
+      status.innerHTML = "Please try PLAY again.";
     }
-    catch(error) {
-      status.innerHTML = "Tap PLAY again to start music.";
-    }
-
   } else {
-
     audio.pause();
     btn.innerHTML = "▶ PLAY";
     status.innerHTML = "Music Paused";
-
   }
 }
 
