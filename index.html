@@ -71,15 +71,20 @@ p {
 }
 
 button {
-  padding: 6px 15px;
+  padding: 8px 18px;
   border: 1px solid #80caff;
   border-radius: 30px;
   background: #123b5b;
   color: white;
   cursor: pointer;
   margin-top: 12px;
-  font-size: 10px;
+  font-size: 11px;
   box-shadow: 0 0 12px #329cff66;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .watermark {
@@ -89,10 +94,48 @@ button {
   color: #aaa;
   letter-spacing: 1px;
 }
+
+#enterScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: linear-gradient(135deg,#061525,#123c60,#020810);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.enterContent {
+  padding: 25px;
+}
+
+.enterContent h2 {
+  margin-bottom: 20px;
+}
+
+#enterBtn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  padding: 15px 20px;
+}
+
+#status {
+  min-height: 20px;
+}
 </style>
 </head>
 
 <body>
+
+<div id="enterScreen">
+  <div class="enterContent">
+    <h2>WELCOME TO<br>BIPASH.EXE</h2>
+    <button id="enterBtn" onclick="enterSite()">
+      TAP TO ENTER
+    </button>
+  </div>
+</div>
 
 <div class="container">
 
@@ -104,20 +147,26 @@ button {
 
   <p>Yung Kai - Blue 💙</p>
 
-  <button id="playBtn" onclick="playMusic()">
+  <button id="playBtn" onclick="togglePrank()" disabled>
     ▶ PLAY
   </button>
 
-  <p id="status"></p>
+  <p id="status">Tap to enter first 💙</p>
 
-  <audio id="myAudio" preload="auto">
+  <!-- YUNG KAI BLUE MUSIC -->
+  <audio id="blueAudio" preload="auto">
+    <source src="yung%20kai%20-%20blue%20(official%20music%20video).mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- HINDI PRANK AUDIO -->
+  <audio id="prankAudio" preload="auto">
     <source src="d174bfbe503a693f687a900550800a1e.mp4" type="video/mp4">
   </audio>
 
 </div>
 
 <div class="watermark">
-©copyright2027-by-bipash.exe
+  ©copyright2027-by-bipash.exe
 </div>
 
 <script>
@@ -138,41 +187,93 @@ if (hour >= 5 && hour < 12) {
 document.getElementById("greeting").innerHTML =
   greeting + "<br>Bipash.exe";
 
-// YUNG KAI - BLUE AUTOPLAY ATTEMPT
-const youtube = document.createElement("iframe");
-
-youtube.width = "0";
-youtube.height = "0";
-youtube.src =
-"https://www.youtube-nocookie.com/embed/IpFX2vq8HKw?autoplay=1&playsinline=1";
-youtube.allow = "autoplay; encrypted-media";
-
-document.body.appendChild(youtube);
-
-// MP4 PLAY / PAUSE
-const audio = document.getElementById("myAudio");
+// AUDIO ELEMENTS
+const blueAudio = document.getElementById("blueAudio");
+const prankAudio = document.getElementById("prankAudio");
 const btn = document.getElementById("playBtn");
-const status = document.getElementById("status");
+const statusText = document.getElementById("status");
 
-async function playMusic() {
-  if (audio.paused) {
-    try {
-      await audio.play();
-      btn.innerHTML = "Ⅱ PAUSE";
-      status.innerHTML = "Now Playing 💙";
-    } catch (error) {
-      status.innerHTML = "Please try PLAY again.";
-    }
-  } else {
-    audio.pause();
-    btn.innerHTML = "▶ PLAY";
-    status.innerHTML = "Music Paused";
+let entered = false;
+let prankPlaying = false;
+
+// TAP TO ENTER: START BLUE SONG
+async function enterSite() {
+  if (entered) return;
+
+  try {
+    await blueAudio.play();
+
+    entered = true;
+
+    document.getElementById("enterScreen").style.display = "none";
+    btn.disabled = false;
+    statusText.innerHTML = "Now Playing: Blue 💙";
+
+  } catch (error) {
+    statusText.innerHTML = "Tap to enter again.";
   }
 }
 
-audio.addEventListener("ended", () => {
+// PLAY = STOP BLUE AND PLAY HINDI AUDIO
+// PAUSE = STOP HINDI AND RESUME BLUE
+async function togglePrank() {
+
+  if (!entered) return;
+
+  if (!prankPlaying) {
+
+    // Pause Blue at its current position
+    blueAudio.pause();
+
+    try {
+      prankAudio.currentTime = 0;
+      await prankAudio.play();
+
+      prankPlaying = true;
+      btn.innerHTML = "Ⅱ PAUSE";
+      statusText.innerHTML = "Hindi Audio Playing 😈";
+
+    } catch (error) {
+      prankPlaying = false;
+      btn.innerHTML = "▶ PLAY";
+      statusText.innerHTML = "Audio could not play. Try again.";
+
+      // Resume Blue if prank audio fails
+      blueAudio.play().catch(() => {});
+    }
+
+  } else {
+
+    // Stop prank audio
+    prankAudio.pause();
+    prankAudio.currentTime = 0;
+
+    prankPlaying = false;
+    btn.innerHTML = "▶ PLAY";
+    statusText.innerHTML = "Blue Music Resumed 💙";
+
+    // Continue Blue from previous position
+    blueAudio.play().catch(() => {
+      statusText.innerHTML = "Tap PLAY to resume Blue.";
+    });
+  }
+}
+
+// IF PRANK AUDIO FINISHES NATURALLY
+prankAudio.addEventListener("ended", () => {
+
+  prankPlaying = false;
   btn.innerHTML = "▶ PLAY";
-  status.innerHTML = "";
+  statusText.innerHTML = "Blue Music Resumed 💙";
+
+  blueAudio.play().catch(() => {});
+});
+
+// BLUE SONG ENDED
+blueAudio.addEventListener("ended", () => {
+  if (!prankPlaying) {
+    statusText.innerHTML = "Blue song ended.";
+  }
 });
 
 </script>
