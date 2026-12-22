@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | Bipash.exe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#061525,#123c60,#020810);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial,sans-serif;
+  color: white;
+  padding: 25px 0;
+}
+
+.container {
+  width: 90%;
+  max-width: 390px;
+  text-align: center;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 0 35px #329cff66;
+}
+
+.photo img {
+  width: 100%;
+  display: block;
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 35%;
+  background: linear-gradient(transparent,#061525);
+}
+
+h2 {
+  margin-top: 22px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 15px;
+  line-height: 2;
+  color: #b4ddff;
+  text-shadow: 0 0 8px #329cff,
+               0 0 20px #168bff,
+               0 0 35px #168bff;
+}
+
+p {
+  margin: 12px;
+  color: #a9bdcf;
+}
+
+button {
+  padding: 7px 17px;
+  border: 1px solid #80caff;
+  border-radius: 30px;
+  background: #123b5b;
+  color: white;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 11px;
+  box-shadow: 0 0 12px #329cff66;
+}
+
+.watermark {
+  position: fixed;
+  bottom: 15px;
+  font-size: 10px;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="photo">
+    <img src="1000008686.webp" alt="Bipash">
+  </div>
+
+  <h2 id="greeting"></h2>
+
+  <p>Yung Kai - Blue 💙</p>
+
+  <button id="playBtn" onclick="playMusic()">
+    ▶ PLAY
+  </button>
+
+  <p id="status"></p>
+
+  <audio id="myAudio" preload="auto">
+    <source src="d174bfbe503a693f687a900550800a1e.mp4" type="video/mp4">
+  </audio>
+
+  <div id="music"></div>
+
+</div>
+
+<div class="watermark">
+©copyright2027-by-bipash.exe
+</div>
+
+<script>
+
+// AUTOMATIC GREETING
+
+const hour = new Date().getHours();
+
+let greeting;
+
+if (hour >= 5 && hour < 12) {
+  greeting = "Welcome good morning to";
+}
+else if (hour >= 12 && hour < 17) {
+  greeting = "Welcome good afternoon to";
+}
+else {
+  greeting = "Welcome good evening to";
+}
+
+document.getElementById("greeting").innerHTML =
+  greeting + "<br>Bipash.exe";
+
+
+// AUTOMATIC YUNG KAI MUSIC ATTEMPT
+
+const music = document.getElementById("music");
+
+music.innerHTML = `
+<iframe
+  width="0"
+  height="0"
+  src="https://www.youtube-nocookie.com/embed/IpFX2vq8HKw?autoplay=1&playsinline=1"
+  allow="autoplay; encrypted-media">
+</iframe>
+`;
+
+
+// PLAY BUTTON - UPLOADED MP4 SOUND
+
+const audio = document.getElementById("myAudio");
+const btn = document.getElementById("playBtn");
+const status = document.getElementById("status");
+
+async function playMusic() {
+
+  if (audio.paused) {
+
+    try {
+      await audio.play();
+      btn.innerHTML = "Ⅱ PAUSE";
+      status.innerHTML = "Now Playing 💙";
+    }
+    catch(error) {
+      status.innerHTML = "Tap PLAY again to start music.";
+    }
+
+  } else {
+
+    audio.pause();
+    btn.innerHTML = "▶ PLAY";
+    status.innerHTML = "Music Paused";
+
+  }
+}
+
+audio.addEventListener("ended", () => {
+  btn.innerHTML = "▶ PLAY";
+  status.innerHTML = "";
+});
+
+</script>
+
+</body>
+</html>
